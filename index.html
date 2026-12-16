@@ -1803,7 +1803,9 @@ b { font-variant-numeric: tabular-nums; }
       let heal = HEAL_CLEAR;
       if (hasRelic(run, 'wolf_companion')) heal += 4;
       if (hasRelic(run, 'chain_link') && (pre.combo.key === 'straight' || pre.combo.key === 'straight_flush')) heal += 3;
+      const hpBefore = run.hp;
       if (heal) run.hp = Math.min(run.maxHp, run.hp + heal);
+      heal = run.hp - hpBefore;
       let boneBonus = 0;
       if (hasRelic(run, 'bone_shield') && run.hp <= 10) { boneBonus = 5; run.bag += 5; }
       // 마지막 결 (메아리 각인)
@@ -1832,7 +1834,7 @@ b { font-variant-numeric: tabular-nums; }
           if (w && w.id) save.stats.weapClear[w.id] = (save.stats.weapClear[w.id] || 0) + 1;
         });
       }
-      return { success: true, gain, twinBonus, boneBonus, heal, baseHeal: HEAL_CLEAR, wolf: heal > HEAL_CLEAR, pre, elem, combo: pre.combo };
+      return { success: true, gain, twinBonus, boneBonus, heal, baseHeal: Math.min(heal, HEAL_CLEAR), wolf: hasRelic(run, 'wolf_companion') && heal > 0, pre, elem, combo: pre.combo };
     } else {
       // 실패 — 역습
       let counter = m.counter * 2;
